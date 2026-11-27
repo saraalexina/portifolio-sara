@@ -1,37 +1,59 @@
-/* Reset Básico */
+/* ==========================================================================
+   PORTFÓLIO ACADÊMICO & PROFISSIONAL - SARA ALEXINA
+   Identidade: Neo-brutalismo Refinado & Pasta Windows 11 Retro-Moderna
+   Stack: HTML5 Semântico, CSS3 Moderno e Vanilla JavaScript
+   ========================================================================== */
+
+/* 1. RESET E BOX-SIZING */
 * {
     margin: 0;
     padding: 0;
-    box-sizing:border-box;
+    box-sizing: border-box;
 }
 
-/* Variaveis de identidade visual */
+/* 2. VARIÁVEIS DE IDENTIDADE VISUAL */
 :root {
-    --cor-fundo: #ffffff;
-    --cor-fundo-secundario: #f4f4f4;
-    --cor-texto: #111111;
-    --cor-texto-suave: #555555;
-    --cor-borda: #111111;
+    --fonte-padrao: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --fonte-titulo: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --fonte-mono: 'JetBrains Mono', monospace;
 
-    /* Cores das abas (wireframes) */
-    --aba-1: #e2e8f0;
+    --cor-fundo: #fafafa;
+    --cor-fundo-secundario: #f1f3f5;
+    --cor-texto: #121316;
+    --cor-texto-suave: #4a5568;
+    --cor-borda: #121316;
+
+    --cor-primaria: #ffe066;
+    --cor-primaria-hover: #ffd43b;
+    --cor-secundaria: #e2e8f0;
+
+    /* Cores das abas do fichário */
+    --aba-1: #cbd5e1;
     --aba-2: #ff6b6b;
-    --aba-3: #22d3ee;
-    --aba-4: #a855f7;
-    --fundo-fichario: #fde047;
+    --aba-3: #06b6d4;
+    --aba-4: #9333ea;
+    --fundo-fichario: #ffe066;
 }
 
-/* base e tipografia */
-
+/* 3. BASE E TIPOGRAFIA */
 html {
     scroll-behavior: smooth;
 }
 
 body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-family: var(--fonte-padrao);
     background-color: var(--cor-fundo);
+    background-image: radial-gradient(rgba(18, 19, 22, 0.08) 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
     color: var(--cor-texto);
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    letter-spacing: -0.5px;
 }
 
 img {
@@ -39,12 +61,12 @@ img {
     display: block;
 }
 
-/* cabeçalho */
 
+/* 4. CABEÇALHO (TIPOGRAFIA EDITORIAL LIMPA) */
 header {
     background-color: var(--cor-fundo);
     border-bottom: 2px solid var(--cor-borda);
-    padding: 1rem 1.5rem;
+    padding: 1.1rem 1.5rem;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -59,256 +81,766 @@ header nav {
     gap: 0.75rem;
 }
 
+/* Logo tipográfico grande sem caixa */
 header h1 {
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-}
-
-header ul {
-    list-style: none;
-    display: flex;
-    gap: 1.5rem;
-}
-
-header a {
-    text-decoration: none;
-    color: var(--cor-texto);
-    font-weight: 600;
-    font-size: 0.95rem;
-}
-
-header a:hover {
-    text-decoration: underline;
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1;
 }
 
 header h1 a {
+    text-decoration: none;
+    color: var(--cor-texto);
     font-size: inherit;
     font-weight: inherit;
     letter-spacing: inherit;
 }
 
-header h1 a:hover {
-    text-decoration: none;
+/* Links limpos sem caixas */
+header ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
 }
 
-/* conteudo principal e hero */
+header ul a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    color: var(--cor-texto);
+    font-weight: 600;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 0.25rem 0;
+    transition: color 0.15s ease;
+}
+
+/* Sublinhado animado estilo marcador de texto no hover */
+header ul a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 3px;
+    background-color: #ffe066;
+    transition: width 0.2s ease;
+}
+
+
+/* Mantém a linha amarela visível tanto no hover quanto na seção ativa */
+header ul a:hover::after,
+header ul a.active::after {
+    width: 100%;
+}
+
+/* 5. ESTRUTURA GERAL DO CONTEÚDO */
 main {
     max-width: 1000px;
     margin: 0 auto;
-    padding: 2rem 1.5rem;
+    padding: 2.5rem 1.25rem;
 }
 
 section {
-    margin-bottom: 4rem;
-    scroll-margin-top: 110px;
+    margin-bottom: 4.5rem;
+    scroll-margin-top: 85px;
 }
 
+.section-header {
+    margin-bottom: 1.5rem;
+}
+
+
+.section-header h3 {
+    font-size: 1.75rem;
+    color: var(--cor-texto);
+}
+
+/* 6. HERO SECTION */
 #hero {
     display: flex;
     flex-direction: column-reverse;
     align-items: center;
     text-align: center;
-    gap: 2rem;
-    padding: 1rem 0;
+    gap: 2.25rem;
+    padding: 1rem 0 2rem 0;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #ecfdf5;
+    color: #065f46;
+    border: 1.5px solid #a7f3d0;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    box-shadow: 2px 2px 0px rgba(6, 95, 70, 0.15);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.75; }
 }
 
 .hero-texto h2 {
     font-size: 1.75rem;
     line-height: 1.2;
     margin-bottom: 1rem;
+    text-wrap: balance; /* Evita palavras curtas isoladas na última linha */
 }
 
 .hero-texto p {
     color: var(--cor-texto-suave);
     font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 620px;
+    margin: 0 auto;
 }
 
-.hero-foto img{
-    width: 180px;
-    height:180px;
-    object-fit: cover;
-    border-radius: 12px;
-    border: 2px solid var(--cor-borda);
-    box-shadow: 6px 6px 0px var(--cor-borda);
-}
-
-/* Sobre mim */
-#sobre {
-    background-color: var(--cor-fundo-secundario);
-    padding: 2rem 1.5rem;
-    border-radius: 12px;
-    border: 2px solid var(--cor-borda);
-    box-shadow: 6px 6px 0px var(--cor-borda);
-}
-
-#sobre h3 {
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
-}
-
-/* 7. TRAJETÓRIA (ÍCONE GIGANTE PASTA WINDOWS 11) */
-#trajetoria h3 {
-    font-size: 1.4rem;
-    margin-bottom: 1.5rem;
-}
-
-.tabs-container {
+.hero-actions {
     display: flex;
+    gap: 1rem;
     flex-wrap: wrap;
-    align-items: flex-end;
-    gap: 1.25rem; /* Espaço extra para acomodar a inclinação diagonal de cada aba */
-    padding-left: 0;
-    position: relative;
-}
-
-.tab-btn {
-    position: relative;
-    border: none;
-    border-radius: 14px 4px 0 0;
-    padding: 0.75rem 1.25rem 1.2rem 1.25rem; /* Aumentamos o padding inferior para compensar o encaixe */
-    margin-bottom: -14px; /* Faz a aba entrar por trás do corpo amarelo da pasta */
-    font-weight: 700;
-    font-size: 0.85rem;
-    color: #1e293b;
-    cursor: pointer;
-    z-index: 1;
-    transition: transform 0.2s ease, filter 0.2s ease;
-    box-shadow: inset 0 -18px 12px -12px rgba(0, 0, 0, 0.25); /* Mantém o efeito de sombra exatamente na linha de encaixe */
-}
-
-/* Cria a aba inclinada (chanfradura diagonal) à direita de cada botão */
-.tab-btn::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: -14px;
-    width: 24px;
-    height: 100%;
-    background: inherit; /* Copia exatamente a mesma cor do botão */
-    border-radius: 0 10px 0 0;
-    transform: skewX(24deg); /* Inclina a lateral como no ícone do Windows */
-    z-index: -1;
-    box-shadow: inset 0 -6px 10px -4px rgba(0, 0, 0, 0.25);
-}
-
-/* Cores individuais das abas quando estão inativas (no fundo) */
-.tab-btn:nth-child(1) { background-color: #cbd5e1; }
-.tab-btn:nth-child(2) { background-color: #ff6b6b; color: #ffffff; }
-.tab-btn:nth-child(3) { background-color: #06b6d4; color: #ffffff; }
-.tab-btn:nth-child(4) { background-color: #9333ea; color: #ffffff; }
-
-.tab-btn:hover:not(.active) {
-    filter: brightness(1.06);
-    transform: translateY(-2px);
-}
-
-/* Aba Ativa: Assume a cor frontal da pasta do Windows e vem para a frente */
-.tab-btn.active {
-    background-color: #ffe066;
-    color: #111111;
-    z-index: 4;
-    box-shadow: none;
-    padding-bottom: 0.85rem;
-    margin-bottom: -4px;
-}
-.tab-btn.active::after {
-    box-shadow: none;
-}
-
-/* Corpo principal da pasta (estilo Fluent Design Windows 11) */
-.tab-content {
-    background: linear-gradient(180deg, #ffe066 0%, #fbbf24 100%);
-    border: none;
-    border-radius: 0 22px 22px 22px; /* Canto superior esquerdo reto onde a 1ª aba encaixa */
-    padding: 2.25rem 2rem;
-    box-shadow: 0 18px 35px -10px rgba(245, 158, 11, 0.45), 0 4px 12px rgba(0, 0, 0, 0.08);
-    position: relative;
-    z-index: 3;
-}
-
-/* Esconde as abas inativas */
-.tab-pane {
-    display: none;
-}
-
-.tab-pane.active {
-    display: block;
-    animation: fadeIn 0.25s ease;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.tab-pane h4 {
-    font-size: 1.25rem;
-    color: #451a03; /* Marrom escuro quente para alto contraste no amarelo */
-    margin-bottom: 1rem;
-    border-bottom: 2px solid rgba(69, 26, 3, 0.15);
-    padding-bottom: 0.5rem;
-}
-
-.tab-pane ul {
-    padding-left: 1.25rem;
-    color: #271001;
-}
-
-.tab-pane li {
-    margin-bottom: 0.65rem;
-}
-
-/* rodape */
-footer {
-    border-top: 2px solid var(--cor-borda);
-    padding: 2.5rem 1.5rem;
-    text-align: center;
-    background-color: var(--cor-fundo-secundario);
-}
-
-footer h3 {
-    margin-bottom: 1rem;
-}
-
-.links-contato {
-    display: flex;
     justify-content: center;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
+    margin-top: 1.75rem;
 }
 
-.links-contato a {
+.btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
-    color: var(--cor-texto);
-    border: 2px solid var(--cor-borda);
+    padding: 0.75rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 700;
     border-radius: 8px;
-    background-color: var(--cor-fundo);
-    box-shadow: 4px 4px 0px var(--cor-borda);
+    border: 2px solid var(--cor-borda);
+    text-decoration: none;
+    cursor: pointer;
     transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-.links-contato a:hover {
-    background-color: var(--fundo-fichario); /* Destaque amarelo ao passar o mouse */
+.btn-primary {
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto);
+    box-shadow: 4px 4px 0px var(--cor-borda);
+}
+
+.btn-primary:hover {
+    background-color: var(--cor-primaria-hover);
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0px var(--cor-borda);
 }
 
-footer p {
-    font-size: 0.85rem;
-    color: var(--cor-texto-suave);
+.btn-secondary {
+    background-color: #ffffff;
+    color: var(--cor-texto);
+    box-shadow: 4px 4px 0px var(--cor-borda);
 }
 
-/* adaptação para telas grander ( desktop -  mobile-first) */
+.btn-secondary:hover {
+    background-color: var(--cor-fundo-secundario);
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--cor-borda);
+}
 
+.foto-frame {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    background-color: var(--cor-primaria); /* Amarelo #ffe066 do seu :root */
+    border: 2.5px solid var(--cor-borda);
+    border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%;
+    box-shadow: 6px 6px 0px var(--cor-borda);
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.foto-frame:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0px var(--cor-borda);
+}
+
+.foto-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    border: none;
+    box-shadow: none;
+    border-radius: 62% 38% 46% 54% / 60% 44% 56% 40%;
+}
+
+
+/* 7. SEÇÃO SOBRE MIM */
+#sobre {
+    /* Section transparente: o título fica solto sobre o fundo pontilhado */
+}
+
+.sobre-grid {
+    background-color: #ffffff;
+    border: 2.5px solid var(--cor-borda);
+    border-radius: 16px;
+    padding: 1.75rem 1.25rem;
+    box-shadow: 6px 6px 0px var(--cor-borda);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sobre-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.85rem;
+}
+
+.card-destaque {
+    background-color: var(--cor-fundo-secundario);
+    border: 2px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 0.85rem;
+    box-shadow: 3px 3px 0px var(--cor-borda);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.card-destaque:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px var(--cor-borda);
+    background-color: #fff9db;
+}
+
+.card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.35rem;
+    display: block;
+}
+
+.card-info h4 {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+    color: var(--cor-texto);
+}
+
+.card-info p {
+    font-size: 0.8rem;
+    color: var(--cor-texto-suave);
+    line-height: 1.35;
+}
+
+.sobre-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    font-size: 0.93rem;
+    line-height: 1.58;
+    color: var(--cor-texto);
+}
+
+/* 8. TRAJETÓRIA (FICHÁRIO / PASTA WINDOWS 11) */
+#trajetoria {
+    position: relative;
+}
+
+/* Wrapper do Fichário: no mobile organiza pasta à esquerda e abas verticais à direita */
+.fichario-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    position: relative;
+    width: 100%;
+}
+
+/* Corpo principal da pasta (Fichário) */
+.tab-content {
+    order: 1;
+    flex: 1;
+    min-width: 0;
+    background: linear-gradient(180deg, #ffe066 0%, #fcd34d 55%, #fbbf24 100%);
+    border: none;
+    border-radius: 18px 0 18px 18px;
+    padding: 1.5rem 1.15rem;
+    box-shadow: 0 18px 35px -10px rgba(245, 158, 11, 0.45), 0 4px 12px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+}
+
+/* Abas laterais verticais no mobile (estilo Mosby's Files) */
+.tabs-container {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 0;
+    padding: 0 0 16px 0; /* Alinha a 1ª aba rente ao canto superior direito da pasta */
+    margin-left: -2px;    /* Elimina qualquer fresta entre a pasta e as abas */
+    z-index: 3;
+    flex-shrink: 0;
+    width: 38px;
+}
+
+/* Botões das abas chanfradas no mobile */
+.tab-btn {
+    position: relative;
+    z-index: 1;
+    width: 34px;
+    border: none;
+    border-radius: 0;
+    clip-path: polygon(0 0, 100% 12px, 100% calc(100% - 12px), 0 100%);
+    writing-mode: vertical-rl;
+    text-orientation: mixed; /* Lê de cima para baixo, igual à referência */
+    transform: none;
+    padding: 1.15rem 0.25rem;
+    font-weight: 700;
+    font-size: 0.76rem;
+    letter-spacing: 0.4px;
+    color: #1e293b;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Sombra na dobra esquerda para simular a aba encaixada atrás da pasta */
+    background-image: linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 9px);
+    transition: width 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+}
+
+.tab-btn + .tab-btn {
+    margin-top: -8px; /* Encaixa os cortes diagonais entre uma aba e outra */
+}
+
+/* Controle de texto mobile/desktop */
+.tab-text-full {
+    display: none;
+}
+.tab-text-short {
+    display: inline-block;
+}
+
+/* Cores individuais das abas inativas */
+.tab-btn:nth-child(1) { background-color: var(--aba-1); }
+.tab-btn:nth-child(2) { background-color: var(--aba-2); color: #ffffff; }
+.tab-btn:nth-child(3) { background-color: var(--aba-3); color: #ffffff; }
+.tab-btn:nth-child(4) { background-color: var(--aba-4); color: #ffffff; }
+
+.tab-btn:hover:not(.active) {
+    filter: brightness(1.06);
+    width: 37px;
+}
+
+/* Aba ativa no mobile: sobressai e funde-se continuamente com a pasta amarela */
+.tab-btn.active {
+    background-color: #ffe066;
+    background-image: none;
+    color: #111111;
+    width: 38px;
+    z-index: 5;
+}
+
+/* Todas as abas compartilham a mesma célula da Grid (1 / 1).
+   Com visibility: hidden, as abas inativas determinam a altura da grade,
+   eliminando 'pulos' de layout entre abas curtas e longas */
+.tab-pane {
+    grid-area: 1 / 1 / 2 / 2;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.tab-pane.active {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* Layout em duas colunas da aba (Informações + Janela de Foto) */
+.pane-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.badge-periodo {
+    display: inline-block;
+    font-family: var(--fonte-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    background-color: rgba(69, 26, 3, 0.12);
+    color: #451a03;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    border: 1px solid rgba(69, 26, 3, 0.2);
+}
+
+.pane-info h4 {
+    font-size: 1.3rem;
+    color: #451a03;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid rgba(69, 26, 3, 0.2);
+    padding-bottom: 0.5rem;
+}
+
+.marcos-lista {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    color: #271001;
+    font-size: 0.9rem;
+}
+
+.marcos-lista li {
+    position: relative;
+    padding-left: 1.35rem;
+    line-height: 1.5;
+}
+
+.marcos-lista li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: #b45309;
+    font-weight: 800;
+    font-size: 1.15rem;
+    top: -2px;
+}
+
+/* Badges de Tecnologias com Ícones SVG */
+.tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 1.25rem;
+}
+
+.tag-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background-color: #ffffff;
+    border: 1.5px solid var(--cor-borda);
+    border-radius: 6px;
+    box-shadow: 2px 2px 0px var(--cor-borda);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    cursor: default;
+    color: var(--cor-texto);
+}
+
+.tag-icon:hover {
+    transform: translateY(-2px);
+    box-shadow: 3px 3px 0px var(--cor-borda);
+    background-color: #fff9db;
+}
+
+.tag-icon svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+/* Card de Mídia / Janela Retrô do Windows */
+.pane-media {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.window-card {
+    background-color: #ffffff;
+    border: 2px solid var(--cor-borda);
+    border-radius: 10px;
+    box-shadow: 5px 5px 0px var(--cor-borda);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.window-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0px var(--cor-borda);
+}
+
+.window-header {
+    background-color: #e2e8f0;
+    border-bottom: 2px solid var(--cor-borda);
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.window-title {
+    font-family: var(--fonte-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #334155;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.window-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.win-btn {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid #475569;
+    display: inline-block;
+}
+
+.win-min { background-color: #cbd5e1; }
+.win-max { background-color: #94a3b8; }
+.win-close { background-color: #f87171; }
+
+.window-body {
+    padding: 1.5rem 1rem;
+    min-height: 190px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8fafc;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Remove o padding quando houver uma foto real e ajusta a imagem à moldura */
+.window-body:has(img) {
+    padding: 0;
+}
+
+.window-body img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.window-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.placeholder-icon {
+    font-size: 2.4rem;
+    filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.15));
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.window-card:hover .placeholder-icon {
+    transform: scale(1.25) rotate(6deg);
+}
+
+.placeholder-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.placeholder-desc {
+    font-size: 0.76rem;
+    color: #64748b;
+    max-width: 220px;
+    line-height: 1.35;
+}
+
+.window-footer {
+    background-color: #f1f5f9;
+    border-top: 1.5px solid #cbd5e1;
+    padding: 0.4rem 0.75rem;
+    font-family: var(--fonte-mono);
+    font-size: 0.7rem;
+    color: #64748b;
+}
+
+/* 9. RODAPÉ E CONTATOS (LAYOUT COMPACTO E CENTRALIZADO) */
+footer {
+    border-top: 2px solid var(--cor-borda);
+    padding: 1.75rem 1.25rem 1.35rem 1.25rem;
+    background-color: var(--cor-fundo-secundario);
+    scroll-margin-top: 85px;
+}
+
+.footer-conteudo {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.footer-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.footer-acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    width: 100%;
+}
+
+/* Caixa com botão de copiar e-mail com Toast */
+.email-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: #ffffff;
+    border: 2px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 0.45rem 0.6rem 0.45rem 1rem;
+    box-shadow: 3px 3px 0px var(--cor-borda);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.email-texto {
+    font-family: var(--fonte-mono);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--cor-texto);
+}
+
+.btn-copiar-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: var(--cor-primaria);
+    color: var(--cor-texto);
+    border: 1.5px solid var(--cor-borda);
+    border-radius: 6px;
+    padding: 0.38rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-copiar-email:hover {
+    background-color: var(--cor-primaria-hover);
+    transform: translateY(-1px);
+}
+
+.toast-feedback {
+    position: absolute;
+    bottom: -36px;
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+    background-color: #121316;
+    color: #ffffff;
+    padding: 0.35rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    white-space: nowrap;
+}
+
+.toast-feedback.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.links-contato {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0.85rem;
+}
+
+.link-card {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.1rem;
+    background-color: #ffffff;
+    color: var(--cor-texto);
+    border: 2px solid var(--cor-borda);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.86rem;
+    box-shadow: 3px 3px 0px var(--cor-borda);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.link-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0px var(--cor-borda);
+    background-color: var(--cor-primaria);
+}
+
+.copyright {
+    font-size: 0.82rem;
+    color: var(--cor-texto-suave);
+    text-align: center;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(18, 19, 22, 0.1);
+}
+
+/* ==========================================================================
+   ADAPTAÇÃO RESPONSIVA PARA DESKTOP (>= 768px)
+   ========================================================================== */
 @media (min-width: 768px) {
     header nav {
         flex-direction: row;
         justify-content: space-between;
+    }
+
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header ul {
+        gap: 2.5rem;
     }
 
     #hero {
@@ -319,15 +851,156 @@ footer p {
     }
 
     .hero-texto {
-        max-width: 60%;
+        max-width: 56%;
     }
 
     .hero-texto h2 {
-        font-size: 2.5rem;
+        font-size: 2.35rem;
     }
 
-    .hero-foto img {
-        width: 240px;
-        height: 240px;
+    .hero-actions {
+        justify-content: flex-start;
+    }
+
+    .foto-frame {
+        width: 320px;
+        height: 320px;
+        box-shadow: 8px 8px 0px var(--cor-borda);
+    }
+
+    .foto-frame img {
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Sobre Mim em 2 Colunas */
+    #sobre {
+        padding: 0;
+    }
+
+    .sobre-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.25rem;
+        align-items: center;
+        padding: 2.25rem 2rem;
+    }
+
+    /* Fichário no Desktop: Volta ao topo horizontal estilo Windows 11 Explorer */
+    #trajetoria {
+        scroll-margin-top: clamp(100px, 14vh, 165px); /* Centraliza a seção abaixo do header fixo */
+    }
+
+    .fichario-wrapper {
+        display: block;
+    }
+
+    .tabs-container {
+        display: flex;
+        flex-direction: row;
+        overflow-x: visible;
+        align-items: flex-end;
+        gap: 1.25rem;
+        padding: 0;
+        margin-left: 0;
+        width: auto;
+        z-index: auto; /* Libera as abas inativas para encaixarem atrás da pasta */
+    }
+
+    .tab-btn {
+        position: relative;
+        z-index: 1;
+        width: auto;
+        writing-mode: horizontal-tb;
+        transform: none;
+        clip-path: none;
+        background-image: none;
+        border: none;
+        border-radius: 14px 4px 0 0;
+        padding: 0.75rem 1.25rem 1.2rem 1.25rem;
+        margin-top: 0;
+        margin-bottom: -14px;
+        font-size: 0.85rem;
+        letter-spacing: normal;
+        box-shadow: inset 0 -18px 12px -12px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Mostra texto completo no desktop */
+    .tab-text-full {
+        display: inline-block;
+    }
+    .tab-text-short {
+        display: none;
+    }
+
+    /* Chanfradura diagonal à direita de cada aba no desktop */
+    .tab-btn::after {
+        content: ""; /* Reativa o corte diagonal da aba */
+        position: absolute;
+        top: 0;
+        right: -14px;
+        width: 24px;
+        height: 100%;
+        background: inherit;
+        border-radius: 0 10px 0 0;
+        transform: skewX(24deg);
+        z-index: -1;
+        box-shadow: inset 0 -6px 10px -4px rgba(0, 0, 0, 0.25);
+    }
+
+    .tab-btn:hover:not(.active) {
+        transform: translateY(-2px);
+        width: auto;
+    }
+
+    .tab-btn.active {
+        background-color: #ffe066;
+        color: #111111;
+        width: auto;
+        box-shadow: none;
+        padding-bottom: 0.85rem;
+        padding-left: 1.25rem;
+        margin-bottom: -4px;
+        z-index: 4;
+    }
+
+    .tab-btn.active::after {
+        box-shadow: none;
+    }
+
+    /* Corpo da pasta no desktop */
+    .tab-content {
+        z-index: 3;
+        border-radius: 0 22px 22px 22px;
+        padding: 1.75rem 2rem; /* Enxuga a altura para mostrar os ícones das tags sem cortar */
+        min-height: 280px;
+        box-shadow: 0 18px 35px -10px rgba(245, 158, 11, 0.45), 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Divisão em duas colunas no interior da pasta */
+    .pane-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 2rem;
+        align-items: center;
+    }
+
+    /* Rodapé em Linha Horizontal Centralizada */
+    footer {
+        padding: 1.65rem 1.5rem 1.25rem 1.5rem;
+    }
+
+    .footer-grid {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .footer-acoes {
+        flex-direction: row;
+        align-items: stretch; /* Iguala a altura do LinkedIn e GitHub com a caixa de e-mail */
+        justify-content: center;
+        width: auto;
+        gap: 1rem;
     }
 }

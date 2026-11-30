@@ -290,10 +290,6 @@ section {
 
 
 /* 7. SEÇÃO SOBRE MIM */
-#sobre {
-    /* Section transparente: o título fica solto sobre o fundo pontilhado */
-}
-
 .sobre-grid {
     background-color: #ffffff;
     border: 2.5px solid var(--cor-borda);
